@@ -8,7 +8,7 @@ leaderboard_id = int(sys.argv[3])
 
 homepage = BeautifulSoup(requests.get('https://www.adventofcode.com', cookies=cookies).text, features="lxml")
 user = homepage.body.find('div', attrs={'class': 'user'}).text.split(' ')[0]
-leaderboard = requests.get('https://www.adventofcode.com/2024/leaderboard/private/view/%d.json' % leaderboard_id, cookies=cookies).json()
+leaderboard = requests.get('https://www.adventofcode.com/2025/leaderboard/private/view/%d.json' % leaderboard_id, cookies=cookies).json()
 for line in open('%d/times.txt' % day):
   start = int(line.strip().split(' ')[1])
   break
